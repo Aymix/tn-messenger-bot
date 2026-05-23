@@ -9,11 +9,12 @@ Risk legend: 🟢 easy · 🟡 medium · 🔴 the hard parts (budget extra time)
 ## Phase 0 — Skeleton that loads 🟢
 Goal: the extension loads in Chrome and the on/off toggle persists.
 
-- [ ] Write `manifest.json` (MV3): content script on `https://www.facebook.com/messages/*`, `https://www.messenger.com/*`; `background.service_worker`; `action` popup; `permissions: ["storage","alarms"]`; `host_permissions` for Facebook, `api.anthropic.com`, `generativelanguage.googleapis.com`, and the Google Sheet host.
-- [ ] `src/content.js`: `console.log("[tn-bot] loaded")`.
-- [ ] `popup/popup.html` + `popup.js` + `popup.css`: an on/off switch saved to `chrome.storage.local`.
-- [ ] Add placeholder icons (16/48/128 px) in `icons/`.
-- [ ] **Test:** Load unpacked at `chrome://extensions`, open Messenger, see the log. Toggle persists across reloads.
+- [x] Write `manifest.json` (MV3): content script on `https://www.facebook.com/messages/*`, `https://www.messenger.com/*`; `background.service_worker`; `action` popup; `permissions: ["storage","alarms"]`; `host_permissions` for Facebook, `api.anthropic.com`, `generativelanguage.googleapis.com`, and the Google Sheet host.
+- [x] `src/content.js`: `console.log("[tn-bot] loaded")` + reads `enabled` from storage and logs toggle changes.
+- [x] `src/background.js`: service worker stub that defaults `enabled` on install.
+- [x] `popup/popup.html` + `popup.js` + `popup.css`: an on/off switch saved to `chrome.storage.local`.
+- [x] Add placeholder icons (16/48/128 px) in `icons/`.
+- [ ] **Test (you):** Load unpacked at `chrome://extensions`, open Messenger, see `[tn-bot] content script loaded` in the console. Toggle in the popup persists across reloads.
 
 ## Phase 1 — Detect new incoming messages 🔴
 Goal: detect exactly one event per new renter message. This is the riskiest phase — nail it first.
