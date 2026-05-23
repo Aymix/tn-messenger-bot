@@ -1,0 +1,13 @@
+# local secrets — never commit API keys
+secrets.json
+*.local
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# build / deps (none yet, but reserve)
+node_modules/
+dist/
